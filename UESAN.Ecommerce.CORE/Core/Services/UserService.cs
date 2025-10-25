@@ -1,28 +1,33 @@
 using UESAN.Ecommerce.CORE.Core.DTOs;
 using UESAN.Ecommerce.CORE.Core.Entities;
 using UESAN.Ecommerce.CORE.Core.Interfaces;
+using UESAN.Ecommerce.CORE.Infrastructure.Shared;
 
 namespace UESAN.Ecommerce.CORE.Core.Services
 {
     public class UserService : IUserService
     {
         private readonly IUserRepository _userRepository;
-
-        public UserService(IUserRepository userRepository)
+        private readonly IJWTService _jwtService;
+        public UserService(IUserRepository userRepository, IJWTService JWTService)
         {
             _userRepository = userRepository;
+            _jwtService = JWTService;
         }
 
         public async Task<UserDTO?> SignIn(string email, string password)
         {
             var user = await _userRepository.SignIn(email, password);
+            var token = _jwtService.GenerateJWToken(user);
+
             if (user == null) return null;
             return new UserDTO
             {
                 Id = user.Id,
                 FirstName = user.FirstName ?? string.Empty,
                 LastName = user.LastName ?? string.Empty,
-                Email = user.Email ?? string.Empty
+                Email = user.Email ?? string.Empty,
+                Token = token
             };
         }
 

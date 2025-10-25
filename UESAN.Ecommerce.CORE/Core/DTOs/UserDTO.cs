@@ -12,6 +12,7 @@ namespace UESAN.Ecommerce.CORE.Core.DTOs
         public string FirstName { get; set; } = null!;
         public string LastName { get; set; } = null!;
         public string Email { get; set; } = null!;
+        public string Token { get; set; } = null!;  
     }
 
     public class UserFavoriteDTO
@@ -31,5 +32,10 @@ namespace UESAN.Ecommerce.CORE.Core.DTOs
         public string? Email { get; set; }
         public string? Password { get; set; }
         public string? Type { get; set; }
+    }
+    public class UserSignInDTO
+    {
+        public string email { get; set; }
+        public string password { get; set; }
     }
 }
